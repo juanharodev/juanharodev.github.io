@@ -1,0 +1,68 @@
+:root{
+    --accordion-spacing: 16px;
+    --transition-speed: 0.25s;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.faq{
+    background-color: #F2F0EF ;
+    border-radius: var(--accordion-spacing);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0% 10%;
+    padding: 2%;
+    min-height: calc(100vh - 20px);
+}
+
+.accordion{
+
+    width: 100%;
+}
+
+.accordion-header,
+.accordion-content{
+    padding: var(--accordion-spacing);
+    margin-top: calc(var(--accordion-spacing) * 0.5);
+    margin-bottom: calc(var(--accordion-spacing) * 0.5);
+}
+
+.accordion-header{
+    color: white;
+    background-color: #000;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    border-radius: var(--accordion-spacing);
+}
+
+.accordion-content{
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-speed);
+}
+
+.accordion-content.active{
+    max-height: 1000px;
+}
+
+.accordion-content p{
+    padding: 16px;
+    border: 1px solid black;
+    border-radius: var(--accordion-spacing);
+}
+
+.accordion-icon{
+    user-select: none;
+    transition: rotate var(--transition-speed);
+}
+
+.accordion-icon.active{
+    rotate: 180deg;
+}
