@@ -11,11 +11,13 @@ namespace WeatherApi.Controllers
         {
             rand = new();
         }
-        public ActionResult Get()
+
+        [HttpGet("{city}")]
+        public ActionResult Get(string city)
         {
             return Ok(new
             {
-                location = "Location",
+                location = city,
                 date = DateOnly.FromDateTime(DateTime.Now),
                 temperature = rand.Next(-22,50)
             });

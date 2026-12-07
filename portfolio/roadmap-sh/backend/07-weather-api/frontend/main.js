@@ -3,7 +3,6 @@ const apiURL = `http://${localApiPort}/weather`
 
 
 function temperatureToEmoji(temperature){
-    console.log(typeof(temperature));
     if(typeof(temperature) != "number"){
         return "Not a number"
     }
@@ -21,21 +20,30 @@ function temperatureToEmoji(temperature){
 
 document.addEventListener('DOMContentLoaded', async ()=>{
     const responseDisplay = document.querySelector("#weather");
-    
-    try{
-        const response = await fetch(apiURL);
-        const json = await response.json();
-        responseDisplay.innerHTML = 
-        `
-            Location: ${json.location}
-            Date: ${json.date}
-            Temperature: ${json.temperature}
-            Summary: ${temperatureToEmoji(json.temperature)}
-        `
-    }
-    catch(e){
-        responseDisplay.innerHTML = `
-            Error: ${e.message}
-        `
-    }
+    const weatherForm = document.querySelector("#weather-search");
+
+    weatherForm.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        const city = document.querySelector("#city-name").value.toLowerCase();
+        try{
+            const response = await fetch(apiURL + `/${city}`);
+            if(!response.ok){
+                throw new Error("HTTP status " + response.status);
+            }
+            const json = await response.json();
+            responseDisplay.innerHTML = 
+            `
+                Location: ${json.location}
+                Date: ${json.date}
+                Temperature: ${json.temperature}
+                Summary: ${temperatureToEmoji(json.temperature)}
+            `
+        }
+        catch(e){
+            responseDisplay.innerHTML = `
+                Error: ${e.message}
+            `
+        }
+    });
+
 });
