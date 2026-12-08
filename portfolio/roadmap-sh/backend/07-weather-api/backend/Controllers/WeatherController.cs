@@ -1,53 +1,69 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using StackExchange.Redis;
+using WeatherApi.Models.Weather;
+using WeatherApi.Services.Weather;
 
 namespace WeatherApi.Controllers
 {
-    public class WeatherReport
-    {
-        public string Location {get; set;} = null!;
-        public DateOnly Date {get; set;}
-        public int Temperature {get; set;}
-    }
-
     [ApiController]
     [Route("[controller]")]
     public class WeatherController : ControllerBase
     {
-        private readonly Random _rand;
         private readonly ConnectionMultiplexer _redis;
         private readonly IDatabase db;
+        private readonly IWeatherService weatherService;
         public WeatherController()
         {
-            _rand = new();
-            _redis = ConnectionMultiplexer.Connect("localhost:6379");
-            db = _redis.GetDatabase();
+            weatherService = new VisualCrossingWeather();
+            try
+            {
+                _redis = ConnectionMultiplexer.Connect("localhost:6379");
+                db = _redis.GetDatabase();
+            }
+            catch
+            {
+                Console.WriteLine("Unable to connect to redis");
+            }
         }
 
         [HttpGet("{city}")]
-        public ActionResult Get(string city)
+        public async Task<ActionResult> Get(string city)
         {
             city = city.ToLower();
             WeatherReport report;
             string jsonReport;
-
-            if (db.KeyExists(city))
+            string locationKey = $"{city}-{DateOnly.FromDateTime(DateTime.Now)}";
+            try
             {
-                jsonReport = db.StringGet(city)!;
-                report = JsonSerializer.Deserialize<WeatherReport>(jsonReport)!;
+                if (db.KeyExists(locationKey))
+                {
+                    jsonReport = db.StringGet(city)!;
+                    report = JsonSerializer.Deserialize<WeatherReport>(jsonReport)!;
+                    return Ok(report);
+                }
+            }
+            catch(Exception e)
+            {
+                Console.WriteLine("Unable to access redis");
+            }
+             
+
+            try
+            {          
+                report = await weatherService.LocationsWeatherReport(city);
+                jsonReport = JsonSerializer.Serialize(report);
+                db?.StringSet(locationKey,jsonReport);       
                 return Ok(report);
-            }  
-
-            report = new WeatherReport
+            }
+            catch (Exception e)
             {
-                Location = city,
-                Date = DateOnly.FromDateTime(DateTime.Now),
-                Temperature = _rand.Next(-22,50)
-            };
-            jsonReport = JsonSerializer.Serialize(report);
-            db.StringSet(city,jsonReport);       
-            return Ok(report);
+                Console.WriteLine(e.Message);
+                return StatusCode(500, new
+                {
+                    reason = e.Message
+                });
+            }
         }
     }
 }
