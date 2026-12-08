@@ -1,6 +1,3 @@
-const string localHostPort = "http://127.0.0.1:5500";
-const string LocalCORS = "_LocalSpecifOrigins";
-
 DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,9 +10,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy(name: LocalCORS,
+    options.AddPolicy(name: DotNetEnv.Env.GetString("LOCAL_CORS"),
         policy=>{
-            policy.WithOrigins(localHostPort);
+            policy.WithOrigins(DotNetEnv.Env.GetString("LOCAL_HOST_PORT"));
         });
 });
 
@@ -29,7 +26,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseCors(LocalCORS);
+app.UseCors( DotNetEnv.Env.GetString("LOCAL_CORS"));
 
 app.MapControllers();
 

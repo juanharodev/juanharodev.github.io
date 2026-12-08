@@ -18,7 +18,7 @@ namespace WeatherApi.Controllers
             weatherService = new VisualCrossingWeather();
             try
             {
-                _redis = ConnectionMultiplexer.Connect("localhost:6379");
+                _redis = ConnectionMultiplexer.Connect(DotNetEnv.Env.GetString("REDIS_PORT"));
                 db = _redis.GetDatabase();
             }
             catch
