@@ -1,6 +1,8 @@
 const string localHostPort = "http://127.0.0.1:5500";
 const string LocalCORS = "_LocalSpecifOrigins";
 
+DotNetEnv.Env.Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
