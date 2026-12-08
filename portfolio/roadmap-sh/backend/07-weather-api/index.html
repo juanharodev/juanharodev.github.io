@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../05-unit-converter/style.css">
+
+    <title>Juan Haro | API del clima</title>
+    <!-- SEO Meta tags -->
+    <meta name="description" content="Aplicación de full stack diseñada con .NET 10, html, css, js y redis para resolver el reto de roadmap.sh API del clima">
+    <meta name="keywords" content="roadmap-sh, dotnet, cshasrp, aspnet, redis, html, css, full stack, frontend, backend, api, clima">
+    <meta name="author" content="Juan Haro">
+    
+    <!-- Open Graph tags -->
+    <meta name="og:title" content="Juan Haro - API del clima">
+    <meta name="og:description" content="Aplicación de full stack diseñada con .NET 10, html, css, js y redis para resolver el reto de roadmap.sh API del clima">
+    <meta name="og:image" content="">
+    <meta name="og:type" content="website">
+    <meta name="og:url" content="">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Michroma&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div>
+            <a href="../../">Regresar a proyectos</a>
+        </div>
+        <nav>
+            <a href="#description">API del clima</a>
+            <a href="#features">Características</a>
+            <a href="#installation">Instalación</a>
+            <a href="#guide">¿Cómo se usa?</a>
+        </nav>
+    </header>
+    <main>
+        <!-- Project description -->
+        <section id="description">
+        <h1>API del clima</h1>
+            <p>Proyecto creado como uno de los retos de Roadmap.sh</p>
+            <p>Aplicación de full stack diseñada con .NET 10, html, css y js para resolver el reto de roadmap.sh "<a href="https://roadmap.sh/projects/weather-api-wrapper-service" target="_blank">API del clima</a>".</p> 
+        </section>
+        
+        <!-- Features -->
+        <section id="features">
+
+            <h2 >Características</h2>
+            
+            <ul>
+                <li>Llamadas a APIs de terceros</li>
+                <li>Gestión de secretos mediante archivos .env</li>
+                <li>Limite de acceso a los puntos de la API</li>
+                <li>Manejo de errores</li>
+                <li>Manejo de cache mediante redis</li>
+                <li>Manipulación de objetos json</li>
+            </ul>
+        </section>
+
+        <!-- Installation -->
+        <section id="installation">
+            <h2 >Instalación</h2>
+            <ol>
+                <li>
+                    <p>Clona el repositorio</p>
+                    <div class="code-snippet"><code>git clone https://github.com/juanharodev/juanharodev.github.io.git</code></pre>
+                </li>
+                
+                <hr>
+                
+                <li>
+                    <p>Abre la una terminal y navega hasta la carpeta del proyecto</p>
+                    <code>cd /portfolio/roadmap-sh/backend/07-weather-api/backend</code>
+                </li>
+                
+                <hr>
+                
+                <li>
+                    <p>Restaura las dependencias del proyecto</p>
+                    <code>dotnet restore</code>
+                </li>
+                
+                <hr>
+
+                <li>
+                    <p>Inicia un servidor de redis el cual se usara para cache (este paso es opcional pero recomendado para ver todas las funcionalidades del proyecto)</p>
+                </li>
+                
+                <hr>
+                
+                <li>
+                    <p>Configura el proyecto backend mediante el archivo .env (puedes encontrar un ejemplo de las variables en .env.example)</p>
+                    <code>
+                        VISUAL_CROSSING_API_KEY=YourKey
+                        LOCAL_HOST_PORT=XXX.X.X.X:XXXX
+                        LOCAL_CORS=YourLocalCorsPolicyName
+                        REDIS_PORT=XXX.X.X.X:XXXX
+                    </code>
+                </li>
+                
+                <hr>
+                
+                <li>
+                    <p>Configura el proyecto frontend en el archivo <a href="./frontend/main.js">main.js</a><p>
+                    <code>
+                        VISUAL_CROSSING_API_KEY=YourKey
+                        LOCAL_HOST_PORT=XXX.X.X.X:XXXX
+                        LOCAL_CORS=YourLocalCorsPolicyName
+                        REDIS_PORT=XXX.X.X.X:XXXX
+                    </code>
+                </li>
+                
+                <hr>
+                
+                <li>
+                    <p>Compila el proyecto</p>
+                    <code>dotnet build</code>
+                </li>
+                
+                <hr>
+                
+                <li>
+                    <p>Ejecuta la aplicación</p>
+                    <code >dotnet watch</code>
+                </li>
+
+                <hr>
+                
+                <li>
+                    <p>Ejecuta el proyecto frontend y navega hasta la pagina index.html en la carpeta frontend de este proyecto</p>
+                </li>
+            </ol>
+        </section>
+        
+        <!-- Use Guide -->
+        <section id="guide">    
+            <h2 >¿Cómo se usa?</h2>
+            
+            <p>En la página de inicio podrás ver una barra de búsqueda, ingresa el lugar del cual quieres saber el clima y presiona el botón de buscar.</p>
+
+            <h3>Ejemplo de uso</h3>
+
+            <div class="img-container">
+                <img src="/Assets/Img/WeatherApi/weather-api-start.png" alt="Página de inicio del blog"  width="80%" height="auto" class="example-images">
+                <img src="/Assets/Img/WeatherApi/weather-api-search.png" alt="Página de inicio del blog"  width="80%" height="auto" class="example-images">
+                <img src="/Assets/Img/WeatherApi/weather-api-result.png" alt="Página de inicio del blog"  width="80%" height="auto" class="example-images">
+            </div>
+        </section>
+    </main>
+    <script src="/Components/RunningSections/footer.js"></script>
+</body>
+</html>
