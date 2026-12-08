@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
         e.preventDefault();
         const city = document.querySelector("#city-name").value.toLowerCase();
         try{
+            responseDisplay.innerHTML = "Searching...";
             const response = await fetch(apiURL + `/${city}`);
             if(!response.ok){
                 throw new Error("HTTP status " + response.status);
